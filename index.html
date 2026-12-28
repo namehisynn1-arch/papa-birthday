@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy 57th Birthday, Papa! 🎂</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Sniglet:wght@400;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =========================================================
+           BASIC PAGE
+        ========================================================= */
+
+        body {
+            font-family: 'Fredoka', cursive, sans-serif;
+            background-color: #FDF5ED;
+            color: #4A3E3D;
+        }
+
+        .font-sniglet {
+            font-family: 'Sniglet', cursive;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FDF5ED;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FFB6C1;
+            border-radius: 10px;
+        }
+
+
+        /* =========================================================
+           NUMBER CANDLES (5 & 7)
+        ========================================================= */
+
+        .number-candle-wrapper {
+            position: relative;
+            width: 90px;
+            height: 142px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .number-candle-wrapper:hover {
+            transform: translateY(-2px);
+        }
+
+        .flame-container {
+            position: relative;
+            width: 30px;
+            height: 36px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: -6px;
+            z-index: 50;
+            transform-origin: center bottom;
+            transition: transform 0.08s ease-out;
+        }
+
+        .flame {
+            position: relative;
+            width: 20px;
+            height: 29px;
+            background: linear-gradient(
+                to top,
+                #ff5a00 0%,
+                #ff8c00 35%,
+                #ffd166 70%,
+                #fff4b0 100%
+            );
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            transform: rotate(45deg);
+            transform-origin: center bottom;
+            box-shadow:
+                0 0 6px #ffd166,
+                0 0 12px #ffb000,
+                0 0 22px rgba(255, 136, 0, 0.9),
+                0 0 34px rgba(255, 80, 0, 0.55);
+            animation: flameFlicker 0.55s infinite alternate ease-in-out;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .flame::after {
+            content: "";
+            position: absolute;
+            width: 9px;
+            height: 14px;
+            left: 5px;
+            bottom: 4px;
+            background: #fff8c6;
+            border-radius: 50% 50% 45% 45%;
+            box-shadow:
+                0 0 5px #fff,
+                0 0 8px #ffe66d;
+        }
+
+        @keyframes flameFlicker {
+            0% {
+                transform: rotate(42deg) scale(1) translateY(0);
+            }
+            25% {
+                transform: rotate(48deg) scale(1.08, 0.94) translateY(-1px);
+            }
+            50% {
+                transform: rotate(39deg) scale(0.92, 1.08) translateY(1px);
+            }
+            75% {
+                transform: rotate(47deg) scale(1.05, 0.95) translateY(-1px);
+            }
+            100% {
+                transform: rotate(43deg) scale(1) translateY(0);
+            }
+        }
+
+        .flame-extinguished {
+            opacity: 0 !important;
+            transform: rotate(45deg) scale(0) translateY(14px) !important;
+            animation: none !important;
+        }
+
+        .number-candle-svg {
+            width: 86px;
+            height: 112px;
+            overflow: visible;
+            filter: drop-shadow(0 4px 6px rgba(120, 40, 40, 0.22));
+            z-index: 25;
+        }
+
+
+        /* =========================================================
+           FLOATING ANIMATION
+        ========================================================= */
+
+        @keyframes floatBounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-6px) rotate(2deg);
+            }
+        }
+
+        .animate-float {
+            animation: floatBounce 3s ease-in-out infinite;
+        }
+
+
+        /* =========================================================
+           CAKE GLOW & FX
+        ========================================================= */
+
+        #ambient-candle-light {
+            transition: opacity 0.7s ease;
+            z-index: 0;
+        }
+
+        #fx-canvas {
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           MOBILE CAKE SCALING
+        ========================================================= */
+
+        @media (max-width: 500px) {
+            .cake-scale {
+                transform: scale(0.82);
+                transform-origin: top center;
+                margin-bottom: -80px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-6 overflow-x-hidden selection:bg-[#FFD1DC] selection:text-rose-800">
+
+
+<!-- =========================================================
+     EFFECT CANVAS
+========================================================= -->
+
+<canvas
+    id="fx-canvas"
+    class="fixed inset-0 z-40 w-full h-full">
+</canvas>
+
+
+<!-- =========================================================
+     MAIN CARD
+========================================================= -->
+
+<main
+    class="w-full max-w-xl bg-white/90 backdrop-blur-md
+           rounded-[38px]
+           p-4 sm:p-7
+           shadow-2xl
+           border-4 border-[#FFD1DC]
+           relative z-10
+           flex flex-col items-center
+           my-auto">
+
+    <!-- HEADER -->
+
+    <header class="text-center w-full select-none mb-3">
+
+        <div
+            class="inline-flex items-center gap-2
+                   px-4 py-1.5
+                   rounded-full
+                   bg-[#FFEAA7]
+                   text-amber-900
+                   text-xs sm:text-sm
+                   font-bold
+                   tracking-wide
+                   uppercase
+                   shadow-sm
+                   border border-amber-200
+                   mb-2
+                   animate-float">
+
+            ✨ It's Time to Celebrate! ✨
+
+        </div>
+
+        <h1
+            class="font-sniglet
+                   text-2xl sm:text-4xl
+                   font-extrabold
+                   text-[#FF6B6B]
+                   leading-tight
+                   tracking-wide">
+
+            Happy 57th Birthday, Papa! 🎂
+
+        </h1>
+
+        <p
+            class="text-xs sm:text-sm
+                   font-medium
+                   text-stone-600
+                   mt-1
+                   max-w-md
+                   mx-auto">
+
+            Blow hard and steady into your mic (or tap the button) to blow out the 5 and 7 candles!
+
+        </p>
+
+    </header>
+
+
+    <!-- =====================================================
+         CAKE
+    ====================================================== -->
+
+    <section
+        id="cake-interactive-stage"
+        class="relative my-3 py-2
+               flex flex-col items-center
+               justify-center
+               w-full
+               select-none">
+
+        <!-- Candle Glow -->
+
+        <div
+            id="ambient-candle-light"
+            class="absolute
+                   top-2
+                   w-72
+                   h-56
+                   bg-amber-200/50
+                   rounded-full
+                   blur-3xl
+                   pointer-events-none">
+        </div>
+
+        <div class="cake-scale relative flex flex-col items-center">
+
+            <!-- NUMBER CANDLES (5 & 7) -->
+
+            <div
+                id="candles-row"
+                class="relative
+                       w-[260px]
+                       h-[142px]
+                       mb-[-20px]
+                       z-20
+                       flex
+                       items-end
+                       justify-center
+                       gap-5">
+            </div>
+
+
+            <!-- TOP CAKE -->
+
+            <div
+                class="w-[300px] sm:w-[350px]
+                       h-16
+                       bg-gradient-to-b
+                       from-[#FFF5E1]
+                       to-[#FFEAA7]/60
+                       rounded-t-3xl
+                       relative
+                       shadow-md
+                       z-30
+                       flex flex-col
+                       items-center
+                       border-b-2
+                       border-amber-200/60">
+
+                <!-- STRAWBERRIES -->
+
+                <div
+                    class="absolute
+                           -top-3.5
+                           w-full
+                           flex justify-between
+                           px-6
+                           z-40
+                           pointer-events-none">
+
+                    <span class="text-xl animate-float">🍓</span>
+
+                    <span
+                        class="text-xl animate-float"
+                        style="animation-delay:1.2s;">
+                        🍓
+                    </span>
+
+                </div>
+
+                <!-- CREAM FROSTING -->
+
+                <div
+                    class="w-full h-5
+                           bg-[#FFF5E1]
+                           rounded-b-2xl
+                           flex justify-around
+                           relative z-10">
+
+                    <div class="w-5 h-6 bg-[#FFF5E1] rounded-b-full"></div>
+                    <div class="w-6 h-8 bg-[#FFF5E1] rounded-b-full -mt-1"></div>
+                    <div class="w-4 h-5 bg-[#FFF5E1] rounded-b-full"></div>
+                    <div class="w-7 h-7 bg-[#FFF5E1] rounded-b-full -mt-1"></div>
+                    <div class="w-5 h-6 bg-[#FFF5E1] rounded-b-full"></div>
+                    <div class="w-6 h-8 bg-[#FFF5E1] rounded-b-full -mt-1"></div>
+
+                </div>
+
+                <!-- SPRINKLES -->
+
+                <div class="absolute inset-0 overflow-hidden rounded-t-3xl pointer-events-none opacity-80">
+                    <div class="w-2 h-1 bg-pink-400 rounded-full absolute top-6 left-10 rotate-12"></div>
+                    <div class="w-2 h-1 bg-amber-400 rounded-full absolute top-8 left-28 -rotate-45"></div>
+                    <div class="w-2 h-1 bg-rose-400 rounded-full absolute top-7 right-14 rotate-45"></div>
+                    <div class="w-2 h-1 bg-teal-300 rounded-full absolute top-9 right-32 rotate-12"></div>
+                    <div class="w-2 h-1 bg-purple-300 rounded-full absolute top-10 left-48 rotate-90"></div>
+                </div>
+
+            </div>
+
+
+            <!-- MIDDLE PINK LAYER -->
+
+            <div
+                class="w-[340px] sm:w-[400px]
+                       h-[72px]
+                       bg-gradient-to-b
+                       from-[#FFD1DC]
+                       via-[#FFA8BA]
+                       to-[#FF94AB]
+                       rounded-t-3xl
+                       relative
+                       shadow-md
+                       z-20
+                       -mt-2
+                       flex flex-col
+                       items-center
+                       border-b-2
+                       border-pink-300">
+
+                <div
+                    class="w-full h-6
+                           bg-[#FFD1DC]
+                           rounded-b-2xl
+                           flex justify-around
+                           relative z-10">
+
+                    <div class="w-7 h-7 bg-[#FFD1DC] rounded-b-full"></div>
+                    <div class="w-8 h-9 bg-[#FFD1DC] rounded-b-full"></div>
+                    <div class="w-6 h-6 bg-[#FFD1DC] rounded-b-full"></div>
+                    <div class="w-9 h-8 bg-[#FFD1DC] rounded-b-full"></div>
+                    <div class="w-7 h-7 bg-[#FFD1DC] rounded-b-full"></div>
+                    <div class="w-8 h-9 bg-[#FFD1DC] rounded-b-full"></div>
+
+                </div>
+
+                <!-- PEARLS -->
+
+                <div
+                    class="w-full
+                           flex justify-between
+                           px-3
+                           absolute
+                           bottom-1">
+
+                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM CAKE -->
+
+            <div
+                class="w-[380px] sm:w-[450px]
+                       h-20
+                       bg-gradient-to-b
+                       from-[#FFF5E1]
+                       via-[#FFEAA7]/40
+                       to-[#FFE082]/50
+                       rounded-t-[32px]
+                       relative
+                       shadow-lg
+                       -mt-2
+                       flex flex-col
+                       items-center">
+
+                <div
+                    class="w-full h-6
+                           bg-[#FFF5E1]
+                           rounded-b-2xl
+                           flex justify-between
+                           px-2
+                           relative z-10">
+
+                    <div class="w-8 h-7 bg-[#FFF5E1] rounded-b-full"></div>
+                    <div class="w-9 h-9 bg-[#FFF5E1] rounded-b-full -mt-1"></div>
+                    <div class="w-7 h-6 bg-[#FFF5E1] rounded-b-full"></div>
+                    <div class="w-10 h-8 bg-[#FFF5E1] rounded-b-full -mt-1"></div>
+                    <div class="w-8 h-7 bg-[#FFF5E1] rounded-b-full"></div>
+                    <div class="w-9 h-9 bg-[#FFF5E1] rounded-b-full -mt-1"></div>
+                    <div class="w-8 h-7 bg-[#FFF5E1] rounded-b-full"></div>
+
+                </div>
+
+                <div
+                    class="w-full h-4
+                           bg-[#FF94AB]
+                           my-auto
+                           flex items-center
+                           justify-center">
+
+                    <span
+                        class="text-[11px]
+                               text-white
+                               font-sniglet
+                               font-bold
+                               tracking-widest
+                               uppercase">
+
+                        ⭐ 57 & LEGENDARY ⭐
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PLATE -->
+
+            <div
+                class="w-[410px] sm:w-[480px]
+                       h-6
+                       bg-gradient-to-r
+                       from-stone-200
+                       via-white
+                       to-stone-200
+                       rounded-full
+                       shadow-2xl
+                       -mt-1
+                       border-b-4
+                       border-stone-300
+                       flex justify-center
+                       items-center">
+
+                <div
+                    class="w-[380px] sm:w-[440px]
+                           h-2
+                           bg-stone-300/50
+                           rounded-full">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         BOTTOM CONTROLS
+    ========================================================== -->
+
+    <section
+        class="w-full
+               bg-[#FAF0E6]
+               p-3
+               sm:p-4
+               rounded-2xl
+               border-2
+               border-[#FFD1DC]
+               flex
+               flex-col
+               gap-3
+               mt-2
+               shadow-inner">
+
+        <!-- MIC -->
+
+        <button
+            id="mic-toggle-btn"
+            class="w-full
+                   py-3
+                   bg-[#A8E6CF]
+                   hover:bg-[#8DE0BD]
+                   active:scale-95
+                   text-teal-900
+                   font-bold
+                   text-sm
+                   rounded-xl
+                   shadow-md
+                   border
+                   border-teal-300
+                   transition-all
+                   flex
+                   items-center
+                   justify-center
+                   gap-2">
+
+            <span
+                id="mic-indicator-dot"
+                class="w-2.5 h-2.5 rounded-full bg-teal-600">
+            </span>
+
+            <span id="mic-btn-text">
+                🎙️ Enable Microphone
+            </span>
+
+        </button>
+
+
+        <!-- BLOW BUTTON -->
+
+        <button
+            id="tap-blow-btn"
+            class="w-full
+                   py-3.5
+                   px-5
+                   bg-gradient-to-r
+                   from-rose-400
+                   via-pink-400
+                   to-amber-400
+                   hover:from-rose-500
+                   hover:to-amber-500
+                   active:scale-95
+                   text-white
+                   font-sniglet
+                   font-extrabold
+                   text-base
+                   rounded-2xl
+                   shadow-lg
+                   border-2
+                   border-white
+                   transition-all">
+
+            🌬️ Press to Blow Out a Candle
+
+        </button>
+
+
+        <!-- BLOW METER -->
+
+        <div class="w-full flex flex-col gap-1">
+
+            <div
+                class="flex justify-between
+                       items-center
+                       text-[11px]
+                       font-bold
+                       text-stone-600">
+
+                <span>
+                    🌬️ Blow Power (pass the red line!)
+                </span>
+
+                <span
+                    id="meter-percent-text"
+                    class="font-mono text-rose-500">
+                    0%
+                </span>
+
+            </div>
+
+            <div
+                class="relative
+                       w-full
+                       h-3
+                       bg-stone-200/80
+                       rounded-full
+                       overflow-hidden
+                       border
+                       border-stone-300/50">
+
+                <div
+                    id="intensity-bar"
+                    class="h-full
+                           w-0
+                           bg-gradient-to-r
+                           from-teal-400
+                           via-amber-400
+                           to-rose-500
+                           rounded-full
+                           transition-all duration-75">
+                </div>
+
+                <!-- 75% Blow Threshold Marker -->
+                <div
+                    class="absolute top-0 bottom-0 left-[75%] w-0.5 bg-rose-700/80 z-10"
+                    title="75% minimum blow threshold">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- HOLD PROGRESS METER -->
+
+        <div class="w-full flex flex-col gap-1">
+
+            <div
+                class="flex justify-between
+                       items-center
+                       text-[11px]
+                       font-bold
+                       text-stone-600">
+
+                <span>
+                    🔥 Hold Steady to Blow Out
+                </span>
+
+                <span
+                    id="hold-percent-text"
+                    class="font-mono text-amber-600">
+                    0%
+                </span>
+
+            </div>
+
+            <div
+                class="w-full
+                       h-2.5
+                       bg-stone-200/80
+                       rounded-full
+                       overflow-hidden
+                       border
+                       border-stone-300/50">
+
+                <div
+                    id="hold-bar"
+                    class="h-full
+                           w-0
+                           bg-gradient-to-r
+                           from-amber-400
+                           to-rose-500
+                           rounded-full
+                           transition-all duration-75">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COUNTER -->
+
+        <div
+            class="w-full
+                   px-3.5
+                   py-2
+                   bg-[#FFD1DC]
+                   rounded-xl
+                   border
+                   border-pink-300
+                   flex
+                   items-center
+                   justify-center
+                   gap-1.5
+                   text-rose-900
+                   font-sniglet
+                   text-sm
+                   font-extrabold
+                   shadow-sm">
+
+            <span>🕯️</span>
+
+            <span>
+                Candles remaining:
+            </span>
+
+            <span
+                id="candle-count-display"
+                class="text-rose-700 text-base font-black font-mono">
+                2
+            </span>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     CELEBRATION MODAL (SINGLE PHOTO ONLY)
+========================================================= -->
+
+<div
+    id="celebration-modal"
+    class="fixed inset-0
+           bg-stone-900/60
+           backdrop-blur-md
+           z-50
+           flex items-center
+           justify-center
+           p-4
+           opacity-0
+           pointer-events-none
+           transition-all duration-700">
+
+    <div
+        id="celebration-card"
+        class="bg-[#FAF0E6]
+               w-full max-w-md
+               rounded-[36px]
+               p-6 sm:p-7
+               border-4 border-[#FFD1DC]
+               shadow-2xl
+               text-center
+               transform scale-90
+               transition-all duration-500
+               flex flex-col
+               items-center">
+
+        <!-- SINGLE PHOTO -->
+
+        <div class="mb-4 mt-2">
+            <div
+                class="w-44 h-44
+                       sm:w-52 sm:h-52
+                       rounded-3xl
+                       p-2
+                       bg-white
+                       shadow-lg
+                       border-4
+                       border-[#FFB6C1]
+                       overflow-hidden">
+
+                <img
+                    id="birthday-photo"
+                    src="images/Papa.jpg"
+                    alt="Papa's Birthday Photo"
+                    class="w-full h-full object-cover rounded-2xl"
+                    onerror="
+                        this.onerror=null;
+                        this.src='https://placehold.co/400x400/FFB6C1/FFFFFF?text=Happy+57th+Papa';
+                    ">
+
+            </div>
+        </div>
+
+        <h2
+            class="font-sniglet
+                   text-2xl sm:text-3xl
+                   font-extrabold
+                   text-[#FF6B6B]
+                   leading-snug
+                   mb-3">
+
+            Wishes Do Come True! ✨
+
+        </h2>
+
+        <div
+            class="bg-white/80
+                   p-4
+                   rounded-2xl
+                   border
+                   border-pink-200/80
+                   shadow-inner
+                   mb-5">
+
+            <p
+                class="text-sm sm:text-base
+                       font-medium
+                       text-stone-700
+                       leading-relaxed">
+
+                Dearest Papa, I hope and pray that all of your wishes come true!
+                Here's to 57 years of strength, wisdom, laughter, and love!
+                May this year bring you good health, endless joy,
+                and all the wonderful moments you deserve! 🥳✨🎂🎉
+
+            </p>
+
+        </div>
+
+        <button
+            id="relight-btn"
+            class="w-full
+                   py-3.5
+                   px-6
+                   bg-stone-800
+                   hover:bg-stone-900
+                   active:scale-95
+                   text-[#FFEAA7]
+                   font-sniglet
+                   font-extrabold
+                   text-base
+                   rounded-2xl
+                   shadow-xl
+                   transition-all">
+
+            🔄 Relight Candles
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CONFIG & VARIABLES
+========================================================= */
+
+const CANDLE_DIGITS = ["5", "7"];
+const TOTAL_CANDLES = CANDLE_DIGITS.length;
+
+// Lower sensitivity / harder blow settings
+const BLOW_DIVISOR = 165;          // Higher = less sensitive (was 95)
+const BLOW_THRESHOLD = 75;         // Must hit 75%+ blow power (was 48%)
+const HOLD_TIME_MS = 900;          // Must hold strong blow for ~0.9 seconds
+const HOLD_DECAY_MS = 550;         // Progress drops if you stop blowing
+const CANDLE_COOLDOWN_MS = 1500;   // 1.5s gap between candle 5 and candle 7
+
+let candlesLeft = TOTAL_CANDLES;
+
+let audioCtx = null;
+let analyser = null;
+let dataArray = null;
+let microphoneStream = null;
+
+let isMicActive = false;
+let micAnimationFrameId = null;
+
+let lastBlowTime = 0;
+let lastFrameTime = 0;
+let holdProgress = 0;
+
+
+/* =========================================================
+   DOM
+========================================================= */
+
+const candlesRow = document.getElementById("candles-row");
+const candleCountDisplay = document.getElementById("candle-count-display");
+const intensityBar = document.getElementById("intensity-bar");
+const meterPercentText = document.getElementById("meter-percent-text");
+const holdBar = document.getElementById("hold-bar");
+const holdPercentText = document.getElementById("hold-percent-text");
+const micToggleBtn = document.getElementById("mic-toggle-btn");
+const micBtnText = document.getElementById("mic-btn-text");
+const micIndicatorDot = document.getElementById("mic-indicator-dot");
+const tapBlowBtn = document.getElementById("tap-blow-btn");
+const celebrationModal = document.getElementById("celebration-modal");
+const celebrationCard = document.getElementById("celebration-card");
+const relightBtn = document.getElementById("relight-btn");
+const ambientCandleLight = document.getElementById("ambient-candle-light");
+
+
+/* =========================================================
+   CANVAS
+========================================================= */
+
+const canvas = document.getElementById("fx-canvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let isFireworksActive = false;
+let isFxLoopRunning = false;
+let fireworkTimer = null;
+let fxAnimationFrameId = null;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+
+/* =========================================================
+   CREATE NUMBER CANDLES (5 & 7)
+========================================================= */
+
+function initCandles() {
+    candlesRow.innerHTML = "";
+
+    CANDLE_DIGITS.forEach((digit, index) => {
+        const candle = document.createElement("div");
+        candle.className = "number-candle-wrapper";
+        candle.dataset.candleId = index + 1;
+        candle.dataset.digit = digit;
+        candle.dataset.lit = "true";
+
+        const patternId = `candle-stripe-${digit}`;
+
+        candle.innerHTML = `
+            <div class="flame-container">
+                <div class="flame"></div>
+            </div>
+            <svg class="number-candle-svg" viewBox="0 0 80 104" aria-label="Candle ${digit}">
+                <defs>
+                    <pattern id="${patternId}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                        <rect width="6" height="12" fill="#FF6B6B"></rect>
+                        <rect x="6" width="6" height="12" fill="#FFFFFF"></rect>
+                    </pattern>
+                </defs>
+                <!-- Wick anchored directly into the top of the digit -->
+                <rect x="38.5" y="0" width="3" height="20" rx="1.5" fill="#3f3f46"></rect>
+                <!-- Wax base peg going into cake -->
+                <rect x="34" y="72" width="12" height="32" rx="4" fill="#FFEAA7" stroke="#E0A96D" stroke-width="2"></rect>
+                <!-- Subtle 3D back bevel -->
+                <text x="42" y="78"
+                      text-anchor="middle"
+                      font-family="'Sniglet', 'Fredoka', sans-serif"
+                      font-size="82"
+                      font-weight="800"
+                      fill="#C94A4A"
+                      stroke="#C94A4A"
+                      stroke-width="3"
+                      stroke-linejoin="round">${digit}</text>
+                <!-- Front striped number candle -->
+                <text x="40" y="76"
+                      text-anchor="middle"
+                      font-family="'Sniglet', 'Fredoka', sans-serif"
+                      font-size="82"
+                      font-weight="800"
+                      fill="url(#${patternId})"
+                      stroke="#FFFFFF"
+                      stroke-width="3"
+                      stroke-linejoin="round">${digit}</text>
+            </svg>
+        `;
+
+        candle.addEventListener("click", function(event) {
+            event.stopPropagation();
+            extinguishCandle(candle);
+        });
+
+        candlesRow.appendChild(candle);
+    });
+
+    candlesLeft = TOTAL_CANDLES;
+    updateCounter();
+}
+
+
+/* =========================================================
+   COUNTER & METERS
+========================================================= */
+
+function updateCounter() {
+    candleCountDisplay.innerText = candlesLeft;
+}
+
+function resetMeters() {
+    intensityBar.style.width = "0%";
+    meterPercentText.innerText = "0%";
+    holdProgress = 0;
+    holdBar.style.width = "0%";
+    holdPercentText.innerText = "0%";
+}
+
+function resetFlameTilt() {
+    document.querySelectorAll(".flame-container").forEach(fc => {
+        fc.style.transform = "";
+    });
+}
+
+
+/* =========================================================
+   PARTICLE SYSTEM
+========================================================= */
+
+class FXParticle {
+    constructor(x, y, type) {
+        this.x = x;
+        this.y = y;
+        this.type = type;
+
+        if (type === "smoke") {
+            this.vx = (Math.random() - 0.5) * 0.9;
+            this.vy = -Math.random() * 1.6 - 0.6;
+            this.size = Math.random() * 5 + 3.5;
+            this.alpha = 0.7;
+            this.expand = 0.14;
+        } else {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 7 + 2;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed;
+            this.size = Math.random() * 4 + 2;
+            this.alpha = 1;
+            this.gravity = 0.12;
+            this.drag = 0.96;
+
+            const colors = [
+                "#FF6B6B",
+                "#FFEAA7",
+                "#A8E6CF",
+                "#FFD1DC",
+                "#74B9FF",
+                "#A29BFE"
+            ];
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+        }
+    }
+
+    update() {
+        if (this.type === "smoke") {
+            this.x += this.vx;
+            this.y += this.vy;
+            this.size += this.expand;
+            this.alpha -= 0.014;
+        } else {
+            this.vx *= this.drag;
+            this.vy *= this.drag;
+            this.vy += this.gravity;
+            this.x += this.vx;
+            this.y += this.vy;
+            this.alpha -= 0.012;
+        }
+    }
+
+    draw(ctx) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.type === "smoke"
+            ? `rgba(190,185,180,${this.alpha})`
+            : this.color;
+        ctx.fill();
+        ctx.restore();
+    }
+}
+
+function startFxLoop() {
+    if (!isFxLoopRunning) {
+        isFxLoopRunning = true;
+        fxAnimationFrameId = requestAnimationFrame(renderFX);
+    }
+}
+
+function renderFX() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const particle = particles[i];
+        particle.update();
+        particle.draw(ctx);
+
+        if (particle.alpha <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+
+    if (particles.length > 0 || isFireworksActive) {
+        fxAnimationFrameId = requestAnimationFrame(renderFX);
+    } else {
+        isFxLoopRunning = false;
+        fxAnimationFrameId = null;
+    }
+}
+
+function spawnSmoke(element) {
+    const flameTarget = element.querySelector(".flame-container") || element;
+    const rect = flameTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 16; i++) {
+        particles.push(new FXParticle(x, y, "smoke"));
+    }
+
+    startFxLoop();
+}
+
+function triggerFireworks() {
+    if (isFireworksActive) return;
+    isFireworksActive = true;
+    startFxLoop();
+
+    fireworkTimer = setInterval(() => {
+        const x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+        const y = Math.random() * canvas.height * 0.45 + canvas.height * 0.08;
+
+        for (let i = 0; i < 60; i++) {
+            particles.push(new FXParticle(x, y, "firework"));
+        }
+    }, 450);
+}
+
+function stopFireworks() {
+    isFireworksActive = false;
+
+    if (fireworkTimer) {
+        clearInterval(fireworkTimer);
+        fireworkTimer = null;
+    }
+
+    if (fxAnimationFrameId) {
+        cancelAnimationFrame(fxAnimationFrameId);
+        fxAnimationFrameId = null;
+    }
+
+    isFxLoopRunning = false;
+}
+
+
+/* =========================================================
+   EXTINGUISH CANDLES
+========================================================= */
+
+function extinguishCandle(candle) {
+    if (!candle || candle.dataset.lit === "false") {
+        return false;
+    }
+
+    candle.dataset.lit = "false";
+
+    const flameContainer = candle.querySelector(".flame-container");
+    if (flameContainer) {
+        flameContainer.style.transform = "";
+    }
+
+    const flame = candle.querySelector(".flame");
+    if (flame) {
+        flame.classList.add("flame-extinguished");
+    }
+
+    spawnSmoke(candle);
+
+    candlesLeft--;
+    updateCounter();
+
+    ambientCandleLight.style.opacity = String(candlesLeft / TOTAL_CANDLES);
+
+    if (candlesLeft <= 0) {
+        candlesLeft = 0;
+        updateCounter();
+        resetFlameTilt();
+        setTimeout(showCelebrationModal, 700);
+    }
+
+    return true;
+}
+
+function extinguishNextCandle() {
+    const litCandles = document.querySelectorAll('.number-candle-wrapper[data-lit="true"]');
+    if (litCandles.length === 0) {
+        return;
+    }
+    extinguishCandle(litCandles[0]);
+}
+
+
+/* =========================================================
+   CELEBRATION & RELIGHT
+========================================================= */
+
+function showCelebrationModal() {
+    triggerFireworks();
+
+    celebrationModal.classList.remove("pointer-events-none", "opacity-0");
+    celebrationModal.classList.add("opacity-100");
+
+    celebrationCard.classList.remove("scale-90");
+    celebrationCard.classList.add("scale-100");
+}
+
+function relightAllCandles() {
+    stopFireworks();
+
+    particles = [];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    celebrationModal.classList.remove("opacity-100");
+    celebrationModal.classList.add("opacity-0", "pointer-events-none");
+
+    celebrationCard.classList.remove("scale-100");
+    celebrationCard.classList.add("scale-90");
+
+    const candles = document.querySelectorAll(".number-candle-wrapper");
+    candles.forEach(candle => {
+        candle.dataset.lit = "true";
+
+        const flameContainer = candle.querySelector(".flame-container");
+        if (flameContainer) {
+            flameContainer.style.transform = "";
+        }
+
+        const flame = candle.querySelector(".flame");
+        if (flame) {
+            flame.classList.remove("flame-extinguished");
+            flame.style.opacity = "";
+            flame.style.transform = "";
+            flame.style.animation = "";
+        }
+    });
+
+    candlesLeft = TOTAL_CANDLES;
+    updateCounter();
+
+    ambientCandleLight.style.opacity = "1";
+    lastBlowTime = 0;
+    resetMeters();
+
+    // Restart mic loop if microphone was already turned on
+    if (isMicActive) {
+        if (micAnimationFrameId) {
+            cancelAnimationFrame(micAnimationFrameId);
+        }
+        lastFrameTime = Date.now();
+        micAnimationFrameId = requestAnimationFrame(processAudio);
+    }
+}
+
+
+/* =========================================================
+   MICROPHONE SETUP
+========================================================= */
+
+async function setupMicrophone() {
+    try {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error("Microphone API unavailable");
+        }
+
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        if (audioCtx.state === "suspended") {
+            await audioCtx.resume();
+        }
+
+        microphoneStream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+                echoCancellation: true,
+                noiseSuppression: false,
+                autoGainControl: false
+            },
+            video: false
+        });
+
+        const source = audioCtx.createMediaStreamSource(microphoneStream);
+
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.55; // Higher smoothing reduces sudden spike triggers
+
+        source.connect(analyser);
+
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+        isMicActive = true;
+
+        micToggleBtn.classList.remove("bg-[#A8E6CF]", "border-teal-300", "text-teal-900");
+        micToggleBtn.classList.add("bg-teal-500", "text-white", "border-teal-600");
+
+        micIndicatorDot.classList.remove("bg-teal-600", "bg-rose-500");
+        micIndicatorDot.classList.add("bg-white");
+
+        micBtnText.innerText = "🎙️ Mic Listening — Blow Hard & Hold!";
+
+        lastFrameTime = Date.now();
+        micAnimationFrameId = requestAnimationFrame(processAudio);
+    } catch (error) {
+        console.error("Microphone error:", error);
+
+        micBtnText.innerText = "🎙️ Microphone Blocked";
+        micIndicatorDot.classList.remove("bg-teal-600");
+        micIndicatorDot.classList.add("bg-rose-500");
+    }
+}
+
+
+/* =========================================================
+   BLOW DETECTION (HARDER / SUSTAINED)
+========================================================= */
+
+function processAudio() {
+    if (!isMicActive || candlesLeft <= 0) {
+        micAnimationFrameId = null;
+        return;
+    }
+
+    const now = Date.now();
+    const dt = Math.min(100, Math.max(0, now - lastFrameTime));
+    lastFrameTime = now;
+
+    analyser.getByteFrequencyData(dataArray);
+
+    let weightedSum = 0;
+
+    for (let i = 0; i < dataArray.length; i++) {
+        const value = dataArray[i];
+        if (i < dataArray.length * 0.65) {
+            weightedSum += value * 1.3;
+        } else {
+            weightedSum += value * 0.6;
+        }
+    }
+
+    const average = weightedSum / dataArray.length;
+    const intensity = Math.min(100, Math.round((average / BLOW_DIVISOR) * 100));
+
+    intensityBar.style.width = `${intensity}%`;
+    meterPercentText.innerText = `${intensity}%`;
+
+    // Visual feedback: lean lit flames proportional to blow strength
+    const litContainers = document.querySelectorAll(
+        '.number-candle-wrapper[data-lit="true"] .flame-container'
+    );
+    if (intensity > 20) {
+        const leanDeg = Math.min(28, (intensity - 20) * 0.35);
+        const jitter = (Math.random() - 0.5) * 4;
+        const scaleY = Math.max(0.72, 1 - (intensity - 20) * 0.003);
+        litContainers.forEach(fc => {
+            fc.style.transform = `skewX(${leanDeg + jitter}deg) scaleY(${scaleY})`;
+        });
+    } else {
+        litContainers.forEach(fc => {
+            fc.style.transform = "";
+        });
+    }
+
+    // Require sustained strong blow above threshold + cooldown between candles
+    const canBlowNow = now - lastBlowTime > CANDLE_COOLDOWN_MS;
+
+    if (canBlowNow && intensity >= BLOW_THRESHOLD) {
+        holdProgress = Math.min(100, holdProgress + (dt / HOLD_TIME_MS) * 100);
+    } else {
+        holdProgress = Math.max(0, holdProgress - (dt / HOLD_DECAY_MS) * 100);
+    }
+
+    holdBar.style.width = `${Math.round(holdProgress)}%`;
+    holdPercentText.innerText = `${Math.round(holdProgress)}%`;
+
+    if (canBlowNow && holdProgress >= 100) {
+        extinguishNextCandle();
+        lastBlowTime = now;
+        holdProgress = 0;
+        holdBar.style.width = "0%";
+        holdPercentText.innerText = "0%";
+    }
+
+    micAnimationFrameId = requestAnimationFrame(processAudio);
+}
+
+
+/* =========================================================
+   MANUAL BLOW BUTTON
+========================================================= */
+
+tapBlowBtn.addEventListener("click", () => {
+    if (candlesLeft <= 0) {
+        return;
+    }
+
+    intensityBar.style.width = "90%";
+    meterPercentText.innerText = "90%";
+    holdBar.style.width = "100%";
+    holdPercentText.innerText = "100%";
+
+    extinguishNextCandle();
+
+    setTimeout(() => {
+        if (!isMicActive || candlesLeft <= 0) {
+            resetMeters();
+        } else {
+            holdProgress = 0;
+            holdBar.style.width = "0%";
+            holdPercentText.innerText = "0%";
+        }
+    }, 300);
+});
+
+
+/* =========================================================
+   MIC & RELIGHT BUTTONS
+========================================================= */
+
+micToggleBtn.addEventListener("click", () => {
+    if (!isMicActive) {
+        setupMicrophone();
+    }
+});
+
+relightBtn.addEventListener("click", relightAllCandles);
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+window.addEventListener("load", () => {
+    initCandles();
+});
+
+</script>
+
+</body>
+</html>
